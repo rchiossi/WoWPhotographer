@@ -1,0 +1,8 @@
+<Bindings>
+	<Binding name="WOWPHOTOGRAPHER_TOGGLE" header="WOWPHOTOGRAPHER" category="ADDONS">
+		WoWPhotographer_Toggle()
+	</Binding>
+	<Binding name="WOWPHOTOGRAPHER_SCREENSHOT" category="ADDONS">
+		WoWPhotographer_Screenshot()
+	</Binding>
+</Bindings>

@@ -1,0 +1,9 @@
+## Interface: 16001
+## Title: WoWPhotographer
+## Notes: Hide the whole UI plus nameplates and unit names with one key, and take screenshots with another.
+## Author: Rodrigo
+## Version: 0.1.1
+## SavedVariables: WoWPhotographerDB
+## Category: Miscellaneous
+
+WoWPhotographer.lua
