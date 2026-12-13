@@ -1,0 +1,6 @@
+package-as: WoWPhotographer
+
+ignore:
+  - .github
+  - .pkgmeta
+  - .gitignore
