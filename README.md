@@ -46,7 +46,7 @@ git push origin v0.2.0
 One-time CurseForge setup:
 
 1. Create the addon project at [authors.curseforge.com](https://authors.curseforge.com) (World of Warcraft > Addons) and copy its **Project ID** from the About Project box.
-2. Add `## X-Curse-Project-ID: <id>` to `WoWPhotographer.toc`.
+2. Put the ID in `## X-Curse-Project-ID` in `WoWPhotographer.toc` (currently 1873447).
 3. Create an API token at [authors.curseforge.com API tokens](https://authors.curseforge.com/#/settings/api-tokens) and save it as the repository secret `CF_API_TOKEN` (Settings > Secrets and variables > Actions).
 
 Until both are set, tags still produce the zip on the GitHub release and the CurseForge upload is skipped.
