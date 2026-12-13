@@ -1,0 +1,31 @@
+name: Package and release
+
+# Push a version tag (for example v0.2.0) to build WoWPhotographer-<tag>.zip,
+# attach it to a GitHub release, and upload it to CurseForge.
+# Tags containing "alpha" or "beta" are uploaded as alpha/beta files.
+
+on:
+  push:
+    tags:
+      - "*"
+
+permissions:
+  contents: write # create the GitHub release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      GH_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Check out (full history for the changelog)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # The CurseForge project ID comes from "## X-Curse-Project-ID" in the TOC.
+      # Without it (or without the CF_API_TOKEN secret) the zip is still built and
+      # attached to the GitHub release, and the CurseForge upload is skipped.
+      - name: Package and upload
+        uses: BigWigsMods/packager@v2

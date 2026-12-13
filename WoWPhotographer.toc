@@ -2,8 +2,9 @@
 ## Title: WoWPhotographer
 ## Notes: Hide the whole UI plus nameplates and unit names with one key, and take screenshots with another.
 ## Author: Rodrigo
-## Version: 0.1.1
+## Version: @project-version@
 ## SavedVariables: WoWPhotographerDB
 ## Category: Miscellaneous
+## X-Curse-Project-ID: 1873447
 
 WoWPhotographer.lua

@@ -28,3 +28,25 @@ Set both keys in **Options > AddOns > WoWPhotographer**, or in **Options > Key B
 - Targets WoW Forever (TOC `## Interface: 16001`, Mainline API).
 - Addons can't hide the UI or change nameplate settings during combat, so a toggle pressed in combat runs when combat ends. ALT+Z still works in combat.
 - Your original settings are saved in `WoWPhotographerDB`, so they are restored even if the game closes while photo mode is on.
+
+## Releasing (maintainers)
+
+Releases are built by the [BigWigs packager](https://github.com/BigWigsMods/packager) in `.github/workflows/release.yml`. Pushing a tag builds `WoWPhotographer-<tag>-forever.zip` with a single `WoWPhotographer/` folder, attaches it to a GitHub release, and uploads it to CurseForge.
+
+```
+git tag v0.2.0
+git push origin v0.2.0
+```
+
+- The tag becomes the addon version (`## Version: @project-version@` in the TOC is replaced at build time).
+- Tags with `alpha` or `beta` in them are uploaded as alpha or beta files; other tags are full releases.
+- The changelog is generated from the commit messages since the previous tag.
+- The packager reads `## Interface: 16001` and tags the CurseForge file with the WoW Forever game version. If CurseForge doesn't list that exact version yet, it picks the closest Forever version it has.
+
+One-time CurseForge setup:
+
+1. Create the addon project at [authors.curseforge.com](https://authors.curseforge.com) (World of Warcraft > Addons) and copy its **Project ID** from the About Project box.
+2. Put the ID in `## X-Curse-Project-ID` in `WoWPhotographer.toc` (currently 1873447).
+3. Create an API token at [authors.curseforge.com API tokens](https://authors.curseforge.com/#/settings/api-tokens) and save it as the repository secret `CF_API_TOKEN` (Settings > Secrets and variables > Actions).
+
+Until both are set, tags still produce the zip on the GitHub release and the CurseForge upload is skipped.
