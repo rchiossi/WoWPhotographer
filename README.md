@@ -50,3 +50,7 @@ One-time CurseForge setup:
 3. Create an API token at [authors.curseforge.com API tokens](https://authors.curseforge.com/#/settings/api-tokens) and save it as the repository secret `CF_API_TOKEN` (Settings > Secrets and variables > Actions).
 
 Until both are set, tags still produce the zip on the GitHub release and the CurseForge upload is skipped.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).
